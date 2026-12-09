@@ -443,6 +443,9 @@ function CardMetaLine({ displayProps }: { displayProps: DisplayProp[] }) {
     .filter((p) => isMetaProp(p.def))
     .map((p) => ({ p, node: propValueNode(p) }))
     .filter((x): x is { p: DisplayProp; node: NonNullable<React.ReactNode> } => x.node != null)
+  // 칩은 테두리로 스스로 갈린다 — 「·」는 양옆 중 하나라도 글자일 때만 넣는다(칩 · 칩 은 점 없이).
+  const isChip = (x: { p: DisplayProp }) =>
+    !x.p.def.cardMeta && propertyText(x.p.def, x.p.value) === null
   return (
     <div
       className="flex min-w-0 items-center gap-1 overflow-hidden whitespace-nowrap text-xs text-fg-subtle"
@@ -458,7 +461,7 @@ function CardMetaLine({ displayProps }: { displayProps: DisplayProp[] }) {
           key={p.def.key}
           className={cn('inline-flex min-w-0 items-center gap-1', textFormatClassName(p.format))}
         >
-          {i > 0 && <span aria-hidden>·</span>}
+          {i > 0 && !(isChip(meta[i - 1]) && isChip(meta[i])) && <span aria-hidden>·</span>}
           {p.def.cardMeta && <span className="shrink-0">{p.def.cardLabel ?? p.def.label}</span>}
           <span className={cn('truncate', p.def.cardMeta && 'text-fg')}>{node}</span>
         </span>
