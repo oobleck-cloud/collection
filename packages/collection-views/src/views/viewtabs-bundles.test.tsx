@@ -49,6 +49,7 @@ vi.mock('@oobleck/systheme', () => {
     ChevronRight: icon,
     Copy: icon,
     EyeOff: icon,
+    ChevronDown: () => null,
     Lock: icon,
     MoreHorizontal: icon,
     Pencil: icon,

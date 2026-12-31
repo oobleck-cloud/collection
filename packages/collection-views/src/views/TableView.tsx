@@ -373,13 +373,13 @@ function optionLabelOf(def: PropertyDef, value: string): string {
 /**
  * rowHeight → DS Table density 매핑.
  * - S(미설정) → 'compact'  (현행 동작 불변, 회귀 0)
- * - M         → 'default'
+ * - M         → 'snug'     (운영 목록 기본 — 두 줄 칸이 있는 표를 한 화면에 더 많이)
  * - L         → 'comfortable'
- * DS density 토큰: compact=py 4px, default=py 12px, comfortable=py 16px.
+ * DS density 토큰: compact=py 6px, snug=py 7px(글자 14px), comfortable=py 16px.
  */
-type TableDensity = 'compact' | 'default' | 'comfortable'
+type TableDensity = 'compact' | 'snug' | 'comfortable'
 function rowHeightToDensity(rowHeight: 'S' | 'M' | 'L' | undefined): TableDensity {
-  if (rowHeight === 'M') return 'default'
+  if (rowHeight === 'M') return 'snug'
   if (rowHeight === 'L') return 'comfortable'
   return 'compact' // S 또는 미설정 = 현행
 }

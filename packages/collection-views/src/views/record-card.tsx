@@ -347,7 +347,8 @@ export function RecordCard({
             <div
               data-card-title
               className={cn(
-                'min-w-0 flex-1 truncate text-fg',
+                'min-w-0 flex-1 text-fg',
+                labels ? 'line-clamp-2' : 'truncate',
                 labels ? 'text-sm font-semibold' : 'text-[13px] font-medium',
                 badge && 'text-base font-bold',
                 format?.tone === 'muted' && 'text-fg-muted',

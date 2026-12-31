@@ -106,7 +106,7 @@ function cardLabelOf(def: PropertyDef, props: Record<string, PropertyValue>): st
 
 /** 카드 크기 → 열 폭(정적 리터럴 — Tailwind 가 소스를 스캔한다). */
 const COLUMN_WIDTH: Record<'S' | 'M' | 'L', string> = {
-  S: 'w-60',
+  S: 'w-52',
   M: 'w-72',
   L: 'w-100',
 }
