@@ -575,7 +575,12 @@ function ReadonlyCell({ def, value }: { def: PropertyDef; value: PropertyValue }
       return (
         <div className="flex min-w-0 flex-wrap gap-1">
           {items.map((t) => (
-            <Tag key={t} color={systhemeTagColor(resolveOptionColor(def, t))} size="sm" className="max-w-full">
+            <Tag
+              key={t}
+              color={systhemeTagColor(resolveOptionColor(def, t))}
+              size="sm"
+              className="max-w-full"
+            >
               <span className="min-w-0 truncate" title={optionLabelOf(def, t)}>
                 {optionLabelOf(def, t)}
               </span>

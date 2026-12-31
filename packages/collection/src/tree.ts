@@ -10,9 +10,18 @@ export type TreeRow<P> = { row: Row<P>; depth: number; children: number; hidden:
 const DEPTH_MAX = 20
 
 const keyOf = (v: unknown): string | null =>
-  v === null || v === undefined || v === '' ? null : Array.isArray(v) ? (v.length ? String(v[0]) : null) : String(v)
+  v === null || v === undefined || v === ''
+    ? null
+    : Array.isArray(v)
+      ? v.length
+        ? String(v[0])
+        : null
+      : String(v)
 
-export function treeRows<P extends Record<string, unknown>>(rows: Row<P>[], config: TreeConfig): TreeRow<P>[] {
+export function treeRows<P extends Record<string, unknown>>(
+  rows: Row<P>[],
+  config: TreeConfig,
+): TreeRow<P>[] {
   const depth = Math.max(1, Math.min(DEPTH_MAX, Math.trunc(config.depth ?? DEPTH_MAX)))
   const matchOf = (r: Row<P>) => (config.match ? keyOf(r.props[config.match]) : r.id)
   const byMatch = new Map<string, Row<P>>()

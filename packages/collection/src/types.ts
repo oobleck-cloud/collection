@@ -54,7 +54,17 @@ export type PropertyType =
  * 팔레트의 단일 진실원천은 options.ts 의 TAG_PALETTE(OptionColor)이며 이 union 은 그와 일치한다 —
  * 값 하나라도 어긋나면 OptionColor↔TagColorName 상호 대입에서 컴파일 에러가 난다(오타를 컴파일 타임에 차단).
  */
-export type TagColorName = 'gray' | 'brown' | 'orange' | 'yellow' | 'green' | 'blue' | 'purple' | 'pink' | 'red' | 'teal'
+export type TagColorName =
+  | 'gray'
+  | 'brown'
+  | 'orange'
+  | 'yellow'
+  | 'green'
+  | 'blue'
+  | 'purple'
+  | 'pink'
+  | 'red'
+  | 'teal'
 
 /**
  * select / multi_select 옵션 정의(노션식). 배열 순서 = 표시 순서.

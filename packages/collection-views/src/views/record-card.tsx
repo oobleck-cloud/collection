@@ -177,7 +177,12 @@ export function PropertyChip({
     const v = typeof value === 'string' ? value : ''
     if (!v) return null
     return (
-      <Tag variant="subtle" shape="pill" color={systhemeTagColor(resolveOptionColor(def, v))} size="sm">
+      <Tag
+        variant="subtle"
+        shape="pill"
+        color={systhemeTagColor(resolveOptionColor(def, v))}
+        size="sm"
+      >
         {optionLabel(v)}
       </Tag>
     )
@@ -188,7 +193,13 @@ export function PropertyChip({
     return (
       <>
         {items.slice(0, 3).map((v) => (
-          <Tag key={v} variant="subtle" shape="pill" color={systhemeTagColor(resolveOptionColor(def, v))} size="sm">
+          <Tag
+            key={v}
+            variant="subtle"
+            shape="pill"
+            color={systhemeTagColor(resolveOptionColor(def, v))}
+            size="sm"
+          >
             {optionLabel(v)}
           </Tag>
         ))}

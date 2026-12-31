@@ -18,7 +18,18 @@ import type {
  * 받는 태그 색 이름 — 노션 9색(Seed 편집기 글·블록 색과 같은 이름·차례)과 예전 값의 teal.
  * 사람이나 AI 가 직접 정한 색만 brown·yellow·pink 를 쓴다(해시는 HASH_PALETTE).
  */
-const TAG_PALETTE = ['gray', 'brown', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'red', 'teal'] as const
+const TAG_PALETTE = [
+  'gray',
+  'brown',
+  'orange',
+  'yellow',
+  'green',
+  'blue',
+  'purple',
+  'pink',
+  'red',
+  'teal',
+] as const
 
 /**
  * 색을 정하지 않은 값의 해시 팔레트 — 예전 7색 그대로(차례도 그대로). 늘리면 `해시 % 길이` 가 바뀌어
