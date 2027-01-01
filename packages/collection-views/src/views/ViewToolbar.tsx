@@ -99,6 +99,11 @@ export type ViewToolbarProps = {
    */
   rowQueryControls?: boolean
   /**
+   * ⛁ 필터 아이콘을 둘지. 미지정 = true. 같은 줄에 `FilterChipRail`(「＋ 필터」)이 있으면 false 로 끈다 — 같은 편집기를
+   * 여는 입구가 둘이면 서로 다른 기능으로 읽힌다.
+   */
+  filterShortcut?: boolean
+  /**
    * inline=true: 외부 mb-2 wrapper 없이 아이콘 행만 렌더(ViewTabs 옆에 합성 시).
    * 이 모드에서는 축소(>>/<<) 버튼이 활성화되며, 부모가 group/vh 클래스를 가지면
    * >> 버튼이 호버 시에만 표시된다.
@@ -369,6 +374,7 @@ export function ViewToolbar({
   hubSlots = [],
   onSearchChange,
   rowQueryControls = true,
+  filterShortcut = true,
   inline,
   relations,
 }: ViewToolbarProps) {
@@ -445,29 +451,31 @@ export function ViewToolbar({
               </Popover>
 
               {/* ⛁ 필터 */}
-              <Popover
-                open={filterOpen}
-                onOpenChange={setFilterOpen}
-                side="bottom"
-                align="end"
-                contentClassName="w-96 p-3"
-                trigger={({ onClick, 'aria-expanded': ae }) => (
-                  <IconShortcut
-                    icon={FilterIcon}
-                    label={c.filter}
-                    active={filterCount > 0}
-                    badge={filterCount > 0 ? c.filterBadge(filterCount) : undefined}
-                    onClick={() => onClick()}
-                    ariaExpanded={ae}
+              {filterShortcut && (
+                <Popover
+                  open={filterOpen}
+                  onOpenChange={setFilterOpen}
+                  side="bottom"
+                  align="end"
+                  contentClassName="w-96 p-3"
+                  trigger={({ onClick, 'aria-expanded': ae }) => (
+                    <IconShortcut
+                      icon={FilterIcon}
+                      label={c.filter}
+                      active={filterCount > 0}
+                      badge={filterCount > 0 ? c.filterBadge(filterCount) : undefined}
+                      onClick={() => onClick()}
+                      ariaExpanded={ae}
+                    />
+                  )}
+                >
+                  <FilterBuilder
+                    schema={schema}
+                    root={view.filters}
+                    onChange={(next) => onViewChange({ filters: next })}
                   />
-                )}
-              >
-                <FilterBuilder
-                  schema={schema}
-                  root={view.filters}
-                  onChange={(next) => onViewChange({ filters: next })}
-                />
-              </Popover>
+                </Popover>
+              )}
             </>
           )}
 

@@ -689,7 +689,7 @@ function ReadonlyCell({ def, value }: { def: PropertyDef; value: PropertyValue }
  *
  * hover 액션은 **absolute 로 띄운다.** 예전엔 in-flow + `opacity-0` 이라 보이지도 않으면서 폭을
  * 영구히 차지했고, 좁은 컬럼(예: 주문번호 110px)에서는 제목이 0px 로 눌려 값이 통째로 사라졌다.
- * 버튼들이 이미 `border + bg-background + shadow` 라 텍스트 위에 떠도 읽힌다.
+ * 대신 떠 있는 동안만 제목 오른쪽을 버튼 폭만큼 비운다 — 글자를 덮으면 주문번호 끝자리가 안 보였다.
  */
 function TitleCell({
   value,
@@ -726,7 +726,13 @@ function TitleCell({
 
   return (
     <div className="relative flex items-center gap-2">
-      <span className="flex min-w-0 flex-1 items-center gap-1.5">
+      <span
+        className={cn(
+          'flex min-w-0 flex-1 items-center gap-1.5',
+          // 버튼이 뜰 때만 그 폭만큼 글을 줄인다 — 평소에는 자리를 먹지 않고, 떠도 제목을 덮지 않는다.
+          onDelete ? 'group-hover/row:pr-13' : 'group-hover/row:pr-6',
+        )}
+      >
         {isPage && <FileText className="size-4 shrink-0 text-fg-muted" aria-hidden />}
         {editable ? (
           <CellEditor
@@ -764,10 +770,11 @@ function TitleCell({
             e.stopPropagation()
             onOpen(e)
           }}
-          className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border bg-background px-2 py-1 text-xs font-medium text-fg-muted opacity-0 shadow-sm transition-opacity hover:text-fg focus-visible:opacity-100 group-hover/row:opacity-100"
+          aria-label={c.open}
+          title={c.open}
+          className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-fg-muted opacity-0 transition-opacity hover:bg-container-high hover:text-fg focus-visible:bg-surface focus-visible:opacity-100 group-hover/row:opacity-100"
         >
-          <PanelRight className="size-3.5" aria-hidden />
-          {c.open}
+          <PanelRight className="size-4" aria-hidden />
         </button>
         {onDelete && (
           <RowActionMenu onDelete={onDelete} triggerClassName="group-hover/row:opacity-100" />
@@ -2542,13 +2549,13 @@ export function TableView<P>({
                   : undefined
               }
               selected={selection?.selected.has(row.id)}
-              className="group/row transition-colors hover:bg-surface/60 data-[selected]:bg-surface"
+              className="group/row hover:bg-surface data-[selected]:bg-surface"
             >
               {selection && (
                 <TableCell
                   data-table-row-stop
                   // 체크박스 열 sticky-left — 고른 행의 배경(surface)이 고정 열에도 이어지게.
-                  className="sticky left-0 z-[1] bg-background px-0 align-middle group-hover/row:bg-surface/60 group-data-[selected]/row:bg-surface"
+                  className="sticky left-0 z-[1] bg-background px-0 align-middle group-hover/row:bg-surface group-data-[selected]/row:bg-surface"
                 >
                   <span className="flex items-center justify-center">
                     <Checkbox
@@ -2567,9 +2574,9 @@ export function TableView<P>({
               {reorderable && (
                 <TableCell
                   data-table-row-stop
-                  // 그립 컬럼 sticky-left — 헤더와 짝을 이룬다. 호버 시 row 의 bg-surface/60 를 셀에도 적용해
+                  // 그립 컬럼 sticky-left — 헤더와 짝을 이룬다. 배경은 반투명이면 안 된다 —
                   // 가로 스크롤된 콘텐츠가 sticky 셀 아래로 비치지 않게(노션 DB 와 동일 효과).
-                  className="sticky z-[1] w-8 bg-background align-middle group-hover/row:bg-surface/60 group-data-[selected]/row:bg-surface"
+                  className="sticky z-[1] w-8 bg-background align-middle group-hover/row:bg-surface group-data-[selected]/row:bg-surface"
                   style={{ left: gripLeft }}
                 >
                   <span
@@ -2608,7 +2615,7 @@ export function TableView<P>({
                       ci === 0 &&
                         cn(
                           'sticky z-[1]',
-                          'bg-background group-hover/row:bg-surface/60 group-data-[selected]/row:bg-surface',
+                          'bg-background group-hover/row:bg-surface group-data-[selected]/row:bg-surface',
                           // 고정 컬럼의 오른쪽 경계 — 여기부터 표가 밀린다는 표시
                           'shadow-[1px_0_0_var(--color-border)]',
                         ),
