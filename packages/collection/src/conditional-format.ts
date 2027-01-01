@@ -169,15 +169,16 @@ export function resolveCardFormat(
 }
 
 /**
- * 카드 전체 서식 → className. 카드는 테두리 없이 그림자로 뜬 면이라(보드 표면 문법 2026-10-26) 상태는 **바탕색**만으로
- * 말한다 — 테두리를 되살리면 그림자와 겹쳐 경계가 두 번 그어진다.
+ * 카드 전체 서식 → className. 카드는 테두리 없이 그림자로 뜬 면이라(보드 표면 문법 2026-10-26) 상태를 바탕색으로
+ * 말하지 않고 **왼쪽 선**으로 말한다(2026-12-31). 넓은 면을 칠하면 몇 장만 모여도 열 전체가 한 색이 되어 어느 카드가
+ * 급한지 다시 안 읽힌다. 네 변 테두리를 되살리면 그림자와 겹쳐 경계가 두 번 그어진다.
  */
 const CARD_TONE_CLASS: Record<ConditionalFormatTone, string> = {
-  danger: 'bg-error-subtle',
-  warning: 'bg-warning-subtle',
-  success: 'bg-success-subtle',
-  info: 'bg-info-subtle',
-  accent: 'bg-brand-50',
+  danger: 'border-l-3 border-l-error-primary',
+  warning: 'border-l-3 border-l-warning-primary',
+  success: 'border-l-3 border-l-success-primary',
+  info: 'border-l-3 border-l-info-primary',
+  accent: 'border-l-3 border-l-primary',
   muted: 'opacity-70',
 }
 

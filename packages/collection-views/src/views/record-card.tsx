@@ -177,7 +177,12 @@ export function PropertyChip({
     const v = typeof value === 'string' ? value : ''
     if (!v) return null
     return (
-      <Tag variant="subtle" shape="pill" color={systhemeTagColor(resolveOptionColor(def, v))} size="sm">
+      <Tag
+        variant="subtle"
+        shape="pill"
+        color={systhemeTagColor(resolveOptionColor(def, v))}
+        size="sm"
+      >
         {optionLabel(v)}
       </Tag>
     )
@@ -188,7 +193,13 @@ export function PropertyChip({
     return (
       <>
         {items.slice(0, 3).map((v) => (
-          <Tag key={v} variant="subtle" shape="pill" color={systhemeTagColor(resolveOptionColor(def, v))} size="sm">
+          <Tag
+            key={v}
+            variant="subtle"
+            shape="pill"
+            color={systhemeTagColor(resolveOptionColor(def, v))}
+            size="sm"
+          >
             {optionLabel(v)}
           </Tag>
         ))}
@@ -348,7 +359,8 @@ export function RecordCard({
             <div
               data-card-title
               className={cn(
-                'min-w-0 flex-1 truncate text-fg',
+                'min-w-0 flex-1 text-fg',
+                labels ? 'line-clamp-2' : 'truncate',
                 labels ? 'text-sm font-semibold' : 'text-[13px] font-medium',
                 badge && 'text-base font-bold',
                 format?.tone === 'muted' && 'text-fg-muted',

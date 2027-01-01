@@ -43,12 +43,22 @@ describe('normalizeOptions — 문자열/리치 → 채워진 SelectOption[]', (
       for (let i = 0; i < v.length; i++) h = (h * 31 + v.charCodeAt(i)) >>> 0
       return OLD[h % OLD.length]
     }
-    for (const v of ['진행', '끝', 'draft', 'published', '사람 확인', 'a', 'teal-ish']) expect(optionColor(v)).toBe(old(v))
+    for (const v of ['진행', '끝', 'draft', 'published', '사람 확인', 'a', 'teal-ish'])
+      expect(optionColor(v)).toBe(old(v))
   })
 
   it('노션 9색과 teal 은 명시색으로 받는다', () => {
-    const def: PropertyDef = { key: 's', label: 's', type: 'select', source: 'frontmatter', origin: 'base', options: ['brown', 'yellow', 'pink', 'teal', 'navy'].map((c) => ({ value: c, color: c })) }
-    expect(['brown', 'yellow', 'pink', 'teal', 'navy'].map((v) => resolveOptionColor(def, v))).toEqual(['brown', 'yellow', 'pink', 'teal', optionColor('navy')])
+    const def: PropertyDef = {
+      key: 's',
+      label: 's',
+      type: 'select',
+      source: 'frontmatter',
+      origin: 'base',
+      options: ['brown', 'yellow', 'pink', 'teal', 'navy'].map((c) => ({ value: c, color: c })),
+    }
+    expect(
+      ['brown', 'yellow', 'pink', 'teal', 'navy'].map((v) => resolveOptionColor(def, v)),
+    ).toEqual(['brown', 'yellow', 'pink', 'teal', optionColor('navy')])
   })
 
   it('resolveOptionColor — 옵션 명시색 우선, 무효/미지정은 값 해시색', () => {

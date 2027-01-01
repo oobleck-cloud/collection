@@ -199,8 +199,8 @@ describe('resolveCardFormat — 보드·갤러리 카드', () => {
 })
 
 describe('cardFormatClassName · textFormatClassName', () => {
-  it('카드는 상태 바탕만 — 테두리 없이(그림자 면)', () => {
-    expect(cardFormatClassName({ tone: 'warning' })).toBe('bg-warning-subtle')
+  it('카드는 상태를 왼쪽 선으로만 — 바탕은 칠하지 않는다', () => {
+    expect(cardFormatClassName({ tone: 'warning' })).toBe('border-l-3 border-l-warning-primary')
     expect(cardFormatClassName(null)).toBe('')
   })
 

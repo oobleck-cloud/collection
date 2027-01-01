@@ -289,10 +289,10 @@ function IconShortcut({
         // 옆 검색 입력(h-8)과도 높이가 맞아 툴바 줄의 기준선이 흔들리지 않는다.
         className={cn(
           'inline-flex h-8 items-center gap-1 rounded-md px-2 text-xs font-medium transition-colors',
-          active ? 'bg-primary/10 text-primary' : 'text-fg-muted hover:bg-surface hover:text-fg',
+          active ? 'bg-overlay text-fg' : 'text-fg-muted hover:bg-surface hover:text-fg',
         )}
       >
-        <Icon className="size-5" />
+        <Icon className="size-4" />
         {badge && <span className="tabular-nums">{badge}</span>}
       </button>
     </Tooltip>

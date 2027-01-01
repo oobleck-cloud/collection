@@ -80,7 +80,7 @@ export const AllAffordances: Story = {
   },
 }
 
-/** 행 높이 S/M/L → DS Table density(compact/default/comfortable) 매핑. */
+/** 행 높이 S/M/L → DS Table density(compact/snug/comfortable) 매핑. */
 export const RowHeights: Story = {
   render: (args) => (
     <div className="flex flex-col gap-8">

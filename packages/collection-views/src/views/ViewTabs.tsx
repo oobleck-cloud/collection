@@ -1,6 +1,15 @@
 'use client'
 
-import { Lock, MoreHorizontal, Tooltip, Users, beginListReorder, cn, reorderArray } from '../kit'
+import {
+  ChevronDown,
+  Lock,
+  MoreHorizontal,
+  Tooltip,
+  Users,
+  beginListReorder,
+  cn,
+  reorderArray,
+} from '../kit'
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
 import { useCollectionLocale } from '../i18n'
@@ -80,7 +89,7 @@ export type ViewTabsProps = {
 
 /** 탭 라벨 공통 클래스 — 편집 input 과 버튼의 footprint 를 같게 유지(행 높이·정렬 불변). */
 const TAB_SHELL =
-  'inline-flex min-w-0 max-w-[160px] shrink-0 items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap'
+  'inline-flex min-w-0 max-w-[160px] shrink-0 items-center gap-1 rounded-md px-2.5 py-1.5 text-sm font-medium whitespace-nowrap'
 
 /**
  * 단일 탭. 비활성 클릭 = 전환, 활성 클릭 = 메뉴(이중 책임을 한 버튼에 — 기존 규약 유지).
@@ -159,9 +168,7 @@ function ViewTab({
   const tabClassName = cn(
     TAB_SHELL,
     'transition-colors focus:outline-none focus-visible:outline-none',
-    active
-      ? 'bg-primary/10 text-primary ring-1 ring-primary/20'
-      : 'text-fg-muted hover:bg-surface hover:text-fg',
+    active ? 'bg-overlay text-fg' : 'text-fg-subtle hover:bg-surface hover:text-fg',
   )
 
   if (locked) {
@@ -347,7 +354,7 @@ export function ViewTabs({
 
 /**
  * 묶음 탭 — 1단에서 여러 뷰를 대신한다. 메뉴가 없다(묶음을 고치는 일은 각 뷰의 메뉴에서 덧붙이가
- * 한다). 오른쪽 숫자는 꺼내 둔 뷰 수.
+ * 한다). 꺼내 둔 뷰 수는 화면리더에만 말한다.
  */
 function BundleTab({
   label,
@@ -368,13 +375,13 @@ function BundleTab({
       className={cn(
         TAB_SHELL,
         'transition-colors focus:outline-none focus-visible:outline-none',
-        active
-          ? 'bg-primary/10 text-primary ring-1 ring-primary/20'
-          : 'text-fg-muted hover:bg-surface hover:text-fg',
+        active ? 'bg-overlay text-fg' : 'text-fg-subtle hover:bg-surface hover:text-fg',
       )}
     >
       <span className="truncate">{label}</span>
-      <span className="shrink-0 tabular-nums opacity-70">{count}</span>
+      {/* 숫자를 눈에 보이면 주문 건수로 읽힌다 — 뷰 수는 화면리더에만 남기고 펼침 표시를 단다. */}
+      <span className="sr-only">{count}</span>
+      <ChevronDown className="size-3.5 shrink-0 opacity-70" aria-hidden />
     </button>
   )
 }

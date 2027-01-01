@@ -8,6 +8,7 @@
     ".": "./src/i18n/index.ts",
     "./useSearchSuggest": "./src/useSearchSuggest.ts",
     "./views/filter-rollup": "./src/views/filter-rollup.ts",
+    "./views/systhemeTagColor": "./src/views/systhemeTagColor.ts",
     "./views/*": "./src/views/*.tsx",
     "./kit": "./src/kit/index.tsx",
     "./storybook/fixtures": "./src/storybook/fixtures.ts"
